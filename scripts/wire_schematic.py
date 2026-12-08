@@ -1,76 +1,87 @@
-"""Add the connected rails and annotations to the MCP-created schematic."""
+"""Extend the Rev A schematic with sixteen Rev B edge-light branches."""
 
 from pathlib import Path
-from uuid import uuid4
+import re
+from uuid import UUID, uuid5
 
 SCHEMATIC = Path(__file__).resolve().parents[1] / "Kasumi_LightPCB.kicad_sch"
-elements = []
+NAMESPACE = UUID("25f8f5b1-9c34-42b7-a4e2-ed4a71289899")
+EDGE_FOOTPRINT = "LED_0603_Reverse_FR4_Edge"
 
 
-def wire(a, b):
-    elements.append(f'(wire (pts (xy {a[0]:g} {a[1]:g}) (xy {b[0]:g} {b[1]:g}))'
-                    f' (stroke (width 0) (type default)) (uuid "{uuid4()}"))')
+def uid(name):
+    return str(uuid5(NAMESPACE, f"Rev B {name}"))
 
 
-def junction(x, y):
-    elements.append(f'(junction (at {x:g} {y:g}) (diameter 0) (color 0 0 0 0)'
-                    f' (uuid "{uuid4()}"))')
-
-
-def rail(y, xs):
-    for a, b in zip(xs, xs[1:]):
-        wire((a, y), (b, y))
-    for x in xs[1:-1]:
-        junction(x, y)
+def wire(x1, y1, x2, y2):
+    return (f'(wire (pts (xy {x1:g} {y1:g}) (xy {x2:g} {y2:g}))'
+            f' (stroke (width 0) (type default)) (uuid "{uid((x1, y1, x2, y2))}"))')
 
 
 def label(name, x, y):
-    elements.append(f'(label "{name}" (at {x:g} {y:g} 0)'
-                    f' (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "{uuid4()}"))')
+    return (f'(label "{name}" (at {x:g} {y:g} 0)'
+            f' (effects (font (size 1.27 1.27)) (justify left bottom))'
+            f' (uuid "{uid((name, x, y))}"))')
 
 
-def note(body, x, y, size=1.27, bold=""):
-    elements.append(f'(text "{body}" (at {x:g} {y:g} 0) (effects'
-                    f' (font (size {size:g} {size:g}) {bold}) (justify left)) (uuid "{uuid4()}"))')
+def note(body, x, y, size=1.27, weight=""):
+    return (f'(text "{body}" (at {x:g} {y:g} 0) (effects'
+            f' (font (size {size:g} {size:g}) {weight}) (justify left))'
+            f' (uuid "{uid(body)}"))')
+
+
+def branch_symbol(template, old_ref, ref, x, y, angle):
+    src_x, src_y = map(float, re.search(r'\(at ([\d.]+) ([\d.]+)', template).groups())
+    symbol = re.sub(
+        r'\(at ([\d.]+) ([\d.]+) ([\d.]+)\)',
+        lambda m: f'(at {float(m[1])-src_x+x:g} {float(m[2])-src_y+y:g} {m[3]})',
+        template,
+    )
+    symbol = symbol.replace(f'"{old_ref}"', f'"{ref}"')
+    symbol = symbol.replace('"390R"', '"510R"')
+    symbol = symbol.replace('Kasumi:LED_0603_Reverse_FR4"', f'Kasumi:{EDGE_FOOTPRINT}"')
+    # The two branches share the library symbol, never placed-instance UUIDs.
+    identifiers = iter((uid(ref), uid(f"{ref} pin 1"), uid(f"{ref} pin 2")))
+    symbol = re.sub(r'\(uuid "[0-9a-f-]+"\)', lambda m: f'(uuid "{next(identifiers)}")', symbol)
+    assert f'(at {x:g} {y:g} {angle})' in symbol
+    return symbol.expandtabs(2)
 
 
 def main():
     source = SCHEMATIC.read_text(encoding="utf-8")
-    if '(label "VBUS_5V"' in source:
-        raise SystemExit("The schematic already contains the connected rails.")
-    branches = [round(111.76 + 25.4*i, 2) for i in range(6)]
-    rail(55.88, [60.96, 76.2, *branches])
-    rail(97.79, [38.1, 45.72, 68.58, 76.2, 81.28, *branches])
-    wire((76.2, 50.8), (76.2, 55.88))
-    wire((76.2, 91.44), (76.2, 97.79))
-    label("VBUS_5V", 76.2, 55.88)
-    label("GND", 81.28, 97.79)
-    for x in (38.1, 45.72):
-        wire((x, 81.28), (x, 97.79))
-    for x, y, net in [(68.58, 68.58, "CC1"), (81.28, 71.12, "CC2")]:
-        wire((60.96, y), (64.77, y))
-        label(net, 64.77, y)
-        wire((x, 74.93), (x, 77.47))
-        label(net, x, 74.93)
-        wire((x, 85.09), (x, 97.79))
-
-    for i, x in enumerate(branches, 1):
-        wire((x, 55.88), (x, 59.69))
-        wire((x, 67.31), (x, 80.01))
-        wire((x, 87.63), (x, 97.79))
-        mote = "Eye / L" if i == 1 else "Eye / R" if i == 2 else f"Star {i-2}"
-        note(mote, x-3.81, 104.14, 1.016)
-
-    note("USB TYPE-C  /  5 V INPUT", 35.56, 38.1, 2.032, "bold")
-    note("PARALLEL STARLIGHT BRANCHES", 109.22, 38.1, 2.032, "bold")
-    note("390R per LED: (5.0 V - 2.0 V) / 390R = 7.7 mA, nominal total 46 mA.", 109.22, 44.45)
-    note("All LEDs and USB-C mount on the back. Front mask stays white for diffusion.", 39.37, 134.62)
-    note("Optical path: no copper at the center, exposed rear FR4, intact 0.8 mm laminate.", 39.37, 139.7)
-    note("LED: use 0603 reverse-mount 610-615 nm sorted parts. See assembly notes.", 39.37, 144.78)
-    title = ('\n  (title_block (title "Kasumi Light PCB") (rev "A") (date "2026-12-08")'
-             ' (comment 1 "USB-C powered / FR4-transmitted starlight"))')
-    source = source.replace('(paper "A4")', '(paper "A4")' + title, 1)
-    source = source.rstrip().removesuffix(")") + "  " + "\n  ".join(elements) + "\n)\n"
+    if '(rev "B")' in source:
+        return
+    resistor, diode = [
+        next(block for block in re.findall(r'^    \(symbol \(lib_id .*?^  \)', source, re.M | re.S)
+             if f'(property "Reference" "{ref}"' in block)
+        for ref in ("R1", "D1")
+    ]
+    source = source.replace('(rev "A")', '(rev "B")', 1)
+    source = source.replace('USB-C powered / FR4-transmitted starlight',
+                            'USB-C powered / FR4-transmitted starlight and perimeter')
+    source = source.replace('nominal total 46 mA.', 'six eye / star LEDs.')
+    source = re.sub(r'^  \(text "(?:All LEDs and USB-C|Optical path:|LED: use).*\n',
+                    '', source, flags=re.M)
+    additions = [
+        note("PERIMETER LIGHTING", 68.58, 114.3, 2.032, "bold"),
+        note("16 branches at 510R / 5.9 mA each. All 22 LEDs draw about 140 mA at 5 V.",
+             68.58, 119.38),
+    ]
+    for i in range(16):
+        x = round(68.58 + (i % 8) * 24.13, 2)
+        top = 123.19 if i < 8 else 146.05
+        r, d = top+5.08, top+13.97
+        bottom = top+19.05
+        additions.extend([
+            branch_symbol(resistor, "R1", f"R{i+9}", x, r, 0),
+            branch_symbol(diode, "D1", f"D{i+7}", x, d, 90),
+            wire(x, top, x, r-3.81),
+            wire(x, r+3.81, x, d-3.81),
+            wire(x, d+3.81, x, bottom),
+            label("VBUS_5V", x, top),
+            label("GND", x, bottom),
+        ])
+    source = source.rstrip().removesuffix(")") + "  " + "\n  ".join(additions) + "\n)\n"
     SCHEMATIC.write_text(source, encoding="utf-8")
 
 

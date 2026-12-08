@@ -3,7 +3,7 @@
   (uuid 25f8f5b1-9c34-42b7-a4e2-ed4a71289899)
 
   (paper "A4")
-  (title_block (title "Kasumi Light PCB") (rev "A") (date "2026-12-08") (comment 1 "USB-C powered / FR4-transmitted starlight"))
+  (title_block (title "Kasumi Light PCB") (rev "B") (date "2026-12-08") (comment 1 "USB-C powered / FR4-transmitted starlight and perimeter"))
 
   (lib_symbols
   
@@ -2327,8 +2327,2231 @@
   (text "Star 4" (at 234.95 104.14 0) (effects (font (size 1.016 1.016) ) (justify left)) (uuid "3c457907-eedf-4e56-a603-8f3ffb317d6c"))
   (text "USB TYPE-C  /  5 V INPUT" (at 35.56 38.1 0) (effects (font (size 2.032 2.032) bold) (justify left)) (uuid "0724a297-cead-4552-a673-7ad4f12dd46b"))
   (text "PARALLEL STARLIGHT BRANCHES" (at 109.22 38.1 0) (effects (font (size 2.032 2.032) bold) (justify left)) (uuid "61fc9dc4-cc50-420b-87e2-37e5f2fc38f4"))
-  (text "390R per LED: (5.0 V - 2.0 V) / 390R = 7.7 mA, nominal total 46 mA." (at 109.22 44.45 0) (effects (font (size 1.27 1.27) ) (justify left)) (uuid "9a889818-3be9-451e-bea1-9c0cc15bc4ab"))
-  (text "All LEDs and USB-C mount on the back. Front mask stays white for diffusion." (at 39.37 134.62 0) (effects (font (size 1.27 1.27) ) (justify left)) (uuid "fdf5f355-6334-47b0-9161-35984f6571db"))
-  (text "Optical path: no copper at the center, exposed rear FR4, intact 0.8 mm laminate." (at 39.37 139.7 0) (effects (font (size 1.27 1.27) ) (justify left)) (uuid "cce2d79a-912c-4b26-8ebc-eeb31b72d30e"))
-  (text "LED: use 0603 reverse-mount 610-615 nm sorted parts. See assembly notes." (at 39.37 144.78 0) (effects (font (size 1.27 1.27) ) (justify left)) (uuid "6e0b61d6-2f30-41e0-9316-4193558d1f6a"))
+  (text "390R per LED: (5.0 V - 2.0 V) / 390R = 7.7 mA, six eye / star LEDs." (at 109.22 44.45 0) (effects (font (size 1.27 1.27) ) (justify left)) (uuid "9a889818-3be9-451e-bea1-9c0cc15bc4ab"))
+  (text "PERIMETER LIGHTING" (at 68.58 114.3 0) (effects (font (size 2.032 2.032) bold) (justify left)) (uuid "13d3ec47-0716-5c7d-ad79-3c1f98c80a13"))
+  (text "16 branches at 510R / 5.9 mA each. All 22 LEDs draw about 140 mA at 5 V." (at 68.58 119.38 0) (effects (font (size 1.27 1.27) ) (justify left)) (uuid "19602bd9-43a5-5fe6-b836-ba5f84635853"))
+      (symbol (lib_id "Device:R") (at 68.58 128.27 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "f90485b2-45a2-566d-a4f4-745e94cb9374")
+    (property "Reference" "R9"
+      (at 66.04 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 71.12 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 66.802 128.27 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 68.58 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 68.58 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "fdfdfe39-0709-545e-92ce-a52805065e2d"))
+    (pin "2" (uuid "2caa672d-5e2e-550a-95b0-a57a64a87654"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R9")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 68.58 137.16 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "859feb6c-23eb-5fa6-ae69-0b14bead5237")
+    (property "Reference" "D7"
+      (at 65.08 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 77.13 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 68.58 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 68.58 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 68.58 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "b6a56330-6e3e-5fdb-8955-e3d198495447"))
+    (pin "2" (uuid "6872f51f-32b6-5862-bc19-893bb2d21a23"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D7")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 68.58 123.19) (xy 68.58 124.46)) (stroke (width 0) (type default)) (uuid "82dc078e-d412-529a-959a-df47a8250bc5"))
+  (wire (pts (xy 68.58 132.08) (xy 68.58 133.35)) (stroke (width 0) (type default)) (uuid "4c639322-f78e-50ba-aa3a-5ae7a582b569"))
+  (wire (pts (xy 68.58 140.97) (xy 68.58 142.24)) (stroke (width 0) (type default)) (uuid "067b4246-8233-54a3-ae21-e61ec8dbceca"))
+  (label "VBUS_5V" (at 68.58 123.19 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1ce8d46c-a0d5-5467-833d-9be36e08e8d8"))
+  (label "GND" (at 68.58 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f3e2a124-1a22-5e83-a2cc-2e7e58f8e405"))
+      (symbol (lib_id "Device:R") (at 92.71 128.27 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "5c66f00f-bd45-5ed5-9fe7-da345d57371a")
+    (property "Reference" "R10"
+      (at 90.17 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 95.25 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 90.932 128.27 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 92.71 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 92.71 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "15811325-3a36-587d-9b52-75b281fd4190"))
+    (pin "2" (uuid "793d8ab7-e441-5a7f-b8f4-96d3fbf4150b"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R10")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 92.71 137.16 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "8bb90ad7-f68d-547d-a569-e19cb9543df5")
+    (property "Reference" "D8"
+      (at 89.21 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 101.26 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 92.71 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 92.71 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 92.71 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "65c68f5c-6e80-577c-8645-8a174f47e041"))
+    (pin "2" (uuid "fdd6936b-cf6f-572a-b3ad-99b6d502f77a"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D8")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 92.71 123.19) (xy 92.71 124.46)) (stroke (width 0) (type default)) (uuid "720579f0-3ff9-5205-adeb-ad150ce27541"))
+  (wire (pts (xy 92.71 132.08) (xy 92.71 133.35)) (stroke (width 0) (type default)) (uuid "222f27c1-bf97-5ef2-a59f-6aaea679c28f"))
+  (wire (pts (xy 92.71 140.97) (xy 92.71 142.24)) (stroke (width 0) (type default)) (uuid "20e8bbaa-c3e7-548c-9349-431a2324dabb"))
+  (label "VBUS_5V" (at 92.71 123.19 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "00919c91-4c97-59b9-b43c-f6f6db13dd6f"))
+  (label "GND" (at 92.71 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8ee4abae-e1db-5144-bf83-8a072e050786"))
+      (symbol (lib_id "Device:R") (at 116.84 128.27 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "053566be-45c0-5794-8dfc-2676b4179f2a")
+    (property "Reference" "R11"
+      (at 114.3 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 119.38 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 115.062 128.27 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 116.84 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 116.84 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "326f5ae4-86ac-5497-9e03-29b415249345"))
+    (pin "2" (uuid "513a994f-7f8a-5c02-9534-61731162b40e"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R11")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 116.84 137.16 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "6c773138-32fe-519f-823d-552f56b03e67")
+    (property "Reference" "D9"
+      (at 113.34 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 125.39 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 116.84 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 116.84 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 116.84 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "19e7fa06-731d-5016-8e14-2f0a3688a056"))
+    (pin "2" (uuid "a664ea78-b171-5ba3-b43c-9648d9067c62"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D9")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 116.84 123.19) (xy 116.84 124.46)) (stroke (width 0) (type default)) (uuid "77c96441-db2e-5794-b0da-19b7d2fcb11e"))
+  (wire (pts (xy 116.84 132.08) (xy 116.84 133.35)) (stroke (width 0) (type default)) (uuid "4440d5a5-d80d-5b68-88ff-6465b7e145a9"))
+  (wire (pts (xy 116.84 140.97) (xy 116.84 142.24)) (stroke (width 0) (type default)) (uuid "9e400701-8c0e-5cbc-89d7-32cf6987cfca"))
+  (label "VBUS_5V" (at 116.84 123.19 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "77a4de7b-edcb-5f66-bab0-2b7bf1725a6d"))
+  (label "GND" (at 116.84 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e7093498-346e-51f7-95bc-85976388295c"))
+      (symbol (lib_id "Device:R") (at 140.97 128.27 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "c1eba060-0426-56fc-bb57-7075c5d3cb4e")
+    (property "Reference" "R12"
+      (at 138.43 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 143.51 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 139.192 128.27 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 140.97 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 140.97 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "ad563546-df0a-5503-b834-a35a65490c8d"))
+    (pin "2" (uuid "050d727d-b689-5e44-8f48-0d338dbdb224"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R12")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 140.97 137.16 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "a9ad7c3c-fafc-5524-8f46-966b24fc8a15")
+    (property "Reference" "D10"
+      (at 137.47 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 149.52 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 140.97 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 140.97 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 140.97 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "c52eacdc-5dd2-592f-98ae-276ba391e2ae"))
+    (pin "2" (uuid "8dc6647c-555d-583e-b16f-e504884bf9ac"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D10")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 140.97 123.19) (xy 140.97 124.46)) (stroke (width 0) (type default)) (uuid "7a0e616a-48ac-5aec-9496-c653c3ae3ac6"))
+  (wire (pts (xy 140.97 132.08) (xy 140.97 133.35)) (stroke (width 0) (type default)) (uuid "22f526ed-ddd6-5f09-8773-e316d3409751"))
+  (wire (pts (xy 140.97 140.97) (xy 140.97 142.24)) (stroke (width 0) (type default)) (uuid "8ab0d009-01e2-5a56-8f61-45e84e141189"))
+  (label "VBUS_5V" (at 140.97 123.19 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3e2d9f6d-ef77-5e8a-b384-4c81e6ea7ffd"))
+  (label "GND" (at 140.97 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ffa0d895-b14d-56e4-8125-4b5f51ab6fca"))
+      (symbol (lib_id "Device:R") (at 165.1 128.27 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "15c504e8-92b4-5702-b2ca-681819aff829")
+    (property "Reference" "R13"
+      (at 162.56 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 167.64 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 163.322 128.27 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 165.1 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 165.1 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "627fa081-4e27-5334-963a-9a20687564b9"))
+    (pin "2" (uuid "b13d33d9-a514-57f4-94a7-bba9eb88cc6e"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R13")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 165.1 137.16 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "94aa5b38-4644-53d3-b444-66af3763d3ff")
+    (property "Reference" "D11"
+      (at 161.6 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 173.65 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 165.1 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 165.1 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 165.1 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "a253baff-77c7-5848-9703-d7b384989836"))
+    (pin "2" (uuid "deec6197-1c53-5663-b9fa-4bfc5526a123"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D11")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 165.1 123.19) (xy 165.1 124.46)) (stroke (width 0) (type default)) (uuid "b2394163-d82b-5964-8993-c19d47975f08"))
+  (wire (pts (xy 165.1 132.08) (xy 165.1 133.35)) (stroke (width 0) (type default)) (uuid "8bc37a2a-1db6-50c2-90ac-c08fa800e786"))
+  (wire (pts (xy 165.1 140.97) (xy 165.1 142.24)) (stroke (width 0) (type default)) (uuid "ab0f3425-d6be-5d0f-8db2-45e501edebb9"))
+  (label "VBUS_5V" (at 165.1 123.19 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "26a867a2-a9cc-55de-a352-a2d6d9458042"))
+  (label "GND" (at 165.1 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2259d8cf-25ff-5b5e-90a0-eae822602e0d"))
+      (symbol (lib_id "Device:R") (at 189.23 128.27 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "103baeab-7585-5f89-9e4f-ea96d1bc0d27")
+    (property "Reference" "R14"
+      (at 186.69 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 191.77 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 187.452 128.27 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 189.23 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 189.23 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "0d6fd971-5ef7-5db3-9f4b-f58ff910eb98"))
+    (pin "2" (uuid "c61afa65-8f59-5a80-863d-5d66d639c82a"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R14")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 189.23 137.16 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "885cb777-6083-56d6-b2d1-4d84a47ccf9a")
+    (property "Reference" "D12"
+      (at 185.73 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 197.78 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 189.23 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 189.23 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 189.23 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "fcddd02d-9a73-5f19-bc8a-df7049f402bb"))
+    (pin "2" (uuid "d90009e7-94e6-58eb-a35c-a5a5465fbe59"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D12")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 189.23 123.19) (xy 189.23 124.46)) (stroke (width 0) (type default)) (uuid "32500a7f-101f-5eeb-b033-c425ce84937e"))
+  (wire (pts (xy 189.23 132.08) (xy 189.23 133.35)) (stroke (width 0) (type default)) (uuid "28d88636-8dfc-5616-8ce6-78ef684216e7"))
+  (wire (pts (xy 189.23 140.97) (xy 189.23 142.24)) (stroke (width 0) (type default)) (uuid "596772d4-ee0f-5076-9abe-772edb443d07"))
+  (label "VBUS_5V" (at 189.23 123.19 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "85bdbf89-c569-5521-868e-a578dd20fea8"))
+  (label "GND" (at 189.23 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "73152e6d-6fc6-5140-8bf9-17e0e9f1edc6"))
+      (symbol (lib_id "Device:R") (at 213.36 128.27 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "b851e8cc-ce9d-556d-bc13-5fc28f34517b")
+    (property "Reference" "R15"
+      (at 210.82 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 215.9 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 211.582 128.27 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 213.36 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 213.36 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "a0607383-7113-5653-ab41-ac2e5707d441"))
+    (pin "2" (uuid "3f8eb477-aa49-534f-b7ae-4a82a2bd6b35"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R15")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 213.36 137.16 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "a8debe63-8751-5623-b053-f03b3500b34c")
+    (property "Reference" "D13"
+      (at 209.86 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 221.91 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 213.36 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 213.36 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 213.36 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "79f16f4e-6e7d-547f-b5d8-d0a1fadf3220"))
+    (pin "2" (uuid "6f3692e8-6a3d-5d07-a20d-b150314c322e"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D13")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 213.36 123.19) (xy 213.36 124.46)) (stroke (width 0) (type default)) (uuid "9780bf23-e1ff-58e9-91c6-d18f626c71a8"))
+  (wire (pts (xy 213.36 132.08) (xy 213.36 133.35)) (stroke (width 0) (type default)) (uuid "b54a82aa-09d4-551d-8734-587c60de3cdd"))
+  (wire (pts (xy 213.36 140.97) (xy 213.36 142.24)) (stroke (width 0) (type default)) (uuid "125a036f-32f0-552c-b471-5b3b0d83e698"))
+  (label "VBUS_5V" (at 213.36 123.19 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "20aea6dd-5446-51af-94fb-6b3fd9b3fae9"))
+  (label "GND" (at 213.36 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2a3f7453-f651-5bef-be00-81e40d44bb8a"))
+      (symbol (lib_id "Device:R") (at 237.49 128.27 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "fddb1a27-6f9f-54f8-8460-a4827a980208")
+    (property "Reference" "R16"
+      (at 234.95 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 240.03 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 235.712 128.27 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 237.49 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 237.49 128.27 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "3f973d00-72f8-584a-b2bd-43986c1a4432"))
+    (pin "2" (uuid "eddbf4c8-c518-54ad-a684-d452ee81423c"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R16")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 237.49 137.16 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "f9f909f8-0c27-5eb5-8a25-d16bd2ccc671")
+    (property "Reference" "D14"
+      (at 233.99 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 246.04 137.16 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 237.49 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 237.49 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 237.49 137.16 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "cd9485dd-27dd-556c-83da-2d8dbd2c00a3"))
+    (pin "2" (uuid "556e4bdd-b78a-5a4f-8c07-e8a75747cbfa"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D14")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 237.49 123.19) (xy 237.49 124.46)) (stroke (width 0) (type default)) (uuid "4ae0091d-7efb-5750-9bc7-0b7fd982ab04"))
+  (wire (pts (xy 237.49 132.08) (xy 237.49 133.35)) (stroke (width 0) (type default)) (uuid "83c35051-1519-503c-8e27-871506fc0b27"))
+  (wire (pts (xy 237.49 140.97) (xy 237.49 142.24)) (stroke (width 0) (type default)) (uuid "0d6e41a4-902b-5712-8529-5a7d7dd209a1"))
+  (label "VBUS_5V" (at 237.49 123.19 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "07e27e87-c26b-5519-9dc4-7a7e118c5244"))
+  (label "GND" (at 237.49 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "847c6fe8-0ee6-54b4-b930-7d94aeb5c9e5"))
+      (symbol (lib_id "Device:R") (at 68.58 151.13 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "52126a1e-600f-5dd5-b874-343a1c2d3f26")
+    (property "Reference" "R17"
+      (at 66.04 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 71.12 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 66.802 151.13 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 68.58 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 68.58 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "828ff907-1714-5186-af44-e4e76b6fcb24"))
+    (pin "2" (uuid "40dfdf38-7ab7-54e9-b311-3224b030af75"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R17")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 68.58 160.02 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "0a81344b-d643-5784-9046-92648a1807d0")
+    (property "Reference" "D15"
+      (at 65.08 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 77.13 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 68.58 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 68.58 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 68.58 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "799da670-a308-525a-b146-c15422932c13"))
+    (pin "2" (uuid "f2422597-d949-534c-bbba-b917a9377d39"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D15")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 68.58 146.05) (xy 68.58 147.32)) (stroke (width 0) (type default)) (uuid "5afc4085-355d-5eef-9d1f-bbb709757653"))
+  (wire (pts (xy 68.58 154.94) (xy 68.58 156.21)) (stroke (width 0) (type default)) (uuid "802fc033-7b34-5653-a3c7-5282d509f325"))
+  (wire (pts (xy 68.58 163.83) (xy 68.58 165.1)) (stroke (width 0) (type default)) (uuid "83ecb90f-914a-59fa-94bb-935ff97e8493"))
+  (label "VBUS_5V" (at 68.58 146.05 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9b7def33-ef82-57f9-86ad-6f41f82ad642"))
+  (label "GND" (at 68.58 165.1 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8cba01dd-65a1-5345-b09d-7fda57e843d5"))
+      (symbol (lib_id "Device:R") (at 92.71 151.13 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "9c714916-16ff-510d-b2a7-50b4bcc38b42")
+    (property "Reference" "R18"
+      (at 90.17 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 95.25 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 90.932 151.13 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 92.71 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 92.71 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "c0376085-20a2-557a-ae0b-703cbebeb070"))
+    (pin "2" (uuid "14442acb-4c87-57d7-94ae-7dfb88aa405e"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R18")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 92.71 160.02 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "0f0053bd-1c00-5d2d-9128-62297d982d41")
+    (property "Reference" "D16"
+      (at 89.21 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 101.26 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 92.71 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 92.71 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 92.71 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "201cedb0-b7dd-58b1-82ce-60c8673b346f"))
+    (pin "2" (uuid "7e5799e7-6f33-581d-bb65-90484cd62287"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D16")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 92.71 146.05) (xy 92.71 147.32)) (stroke (width 0) (type default)) (uuid "62c25d31-c8e9-56fc-8195-c35d4c08714e"))
+  (wire (pts (xy 92.71 154.94) (xy 92.71 156.21)) (stroke (width 0) (type default)) (uuid "d25dcf25-a1cf-54d5-8971-a3aa4e55d76c"))
+  (wire (pts (xy 92.71 163.83) (xy 92.71 165.1)) (stroke (width 0) (type default)) (uuid "58d93985-69d8-5ee1-a186-43edefafbaec"))
+  (label "VBUS_5V" (at 92.71 146.05 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6dbfd2e8-8979-581f-926a-f5685b2a194a"))
+  (label "GND" (at 92.71 165.1 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2e8491c9-3afc-5a66-9de2-a2d9da1e3e09"))
+      (symbol (lib_id "Device:R") (at 116.84 151.13 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "3c543f29-56fa-566d-b350-fb5d8cb8032f")
+    (property "Reference" "R19"
+      (at 114.3 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 119.38 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 115.062 151.13 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 116.84 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 116.84 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "547e1e66-b617-5b13-a4d9-b171c1b52926"))
+    (pin "2" (uuid "f6599859-cdfb-523c-ad89-513d57aecef0"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R19")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 116.84 160.02 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "29119ebc-369d-5565-8e49-e49d603d33bc")
+    (property "Reference" "D17"
+      (at 113.34 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 125.39 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 116.84 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 116.84 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 116.84 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "8f76ae89-8f09-5caf-bc17-b2562c7dab90"))
+    (pin "2" (uuid "c88b5ebc-0422-5a11-aafb-d4c1ec08fb97"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D17")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 116.84 146.05) (xy 116.84 147.32)) (stroke (width 0) (type default)) (uuid "8a550adf-af78-5fde-ab44-78287f5be857"))
+  (wire (pts (xy 116.84 154.94) (xy 116.84 156.21)) (stroke (width 0) (type default)) (uuid "5a25900c-c6b7-50c6-a372-53625268b8f2"))
+  (wire (pts (xy 116.84 163.83) (xy 116.84 165.1)) (stroke (width 0) (type default)) (uuid "f40ac6bb-80cb-59cf-8fd5-e9018bdde46f"))
+  (label "VBUS_5V" (at 116.84 146.05 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "943bad43-ac8c-5de9-82c9-17a4dda3e96d"))
+  (label "GND" (at 116.84 165.1 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8a8d27be-7e46-5ae4-a873-ca9ff0029f81"))
+      (symbol (lib_id "Device:R") (at 140.97 151.13 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "317ce27f-8c92-55eb-8ce3-44d02fd5bd53")
+    (property "Reference" "R20"
+      (at 138.43 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 143.51 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 139.192 151.13 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 140.97 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 140.97 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "e5e22489-4f65-5cf3-aecf-a82d71160d84"))
+    (pin "2" (uuid "a48198de-922e-5051-81d9-6d2aa042b065"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R20")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 140.97 160.02 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "cb86faec-471e-5395-a8cd-42fe3fc913e5")
+    (property "Reference" "D18"
+      (at 137.47 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 149.52 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 140.97 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 140.97 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 140.97 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "028fb776-9d72-5c52-89e6-0558a43a3ef6"))
+    (pin "2" (uuid "02cc0dd5-f45f-58dd-bed0-9c5e2a8bb172"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D18")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 140.97 146.05) (xy 140.97 147.32)) (stroke (width 0) (type default)) (uuid "41ff72fb-ca06-5983-9628-3cf10e5f3c6f"))
+  (wire (pts (xy 140.97 154.94) (xy 140.97 156.21)) (stroke (width 0) (type default)) (uuid "d1120aee-a6e6-5e7f-b8d6-56186b55cc60"))
+  (wire (pts (xy 140.97 163.83) (xy 140.97 165.1)) (stroke (width 0) (type default)) (uuid "2ff21f50-061d-5d9b-8f81-368f85c4a8c9"))
+  (label "VBUS_5V" (at 140.97 146.05 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a535b5a5-51ac-514b-a292-3ad8d1e51ad0"))
+  (label "GND" (at 140.97 165.1 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "706c8ca8-4259-5f75-b0dc-aa58706f9eec"))
+      (symbol (lib_id "Device:R") (at 165.1 151.13 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "e25e78ef-4828-5a31-82b0-1c7b9b1275d7")
+    (property "Reference" "R21"
+      (at 162.56 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 167.64 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 163.322 151.13 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 165.1 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 165.1 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "111e7777-c609-51eb-9bc5-972586c3597d"))
+    (pin "2" (uuid "3214ca16-8231-512b-a2b0-15cead741e06"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R21")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 165.1 160.02 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "97e20982-3786-5246-b218-0cebeae52685")
+    (property "Reference" "D19"
+      (at 161.6 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 173.65 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 165.1 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 165.1 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 165.1 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "f95866b1-ef9e-573e-9b3f-cba75d863c91"))
+    (pin "2" (uuid "7a56602a-c7d3-5004-ac07-778787988be8"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D19")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 165.1 146.05) (xy 165.1 147.32)) (stroke (width 0) (type default)) (uuid "2f0c7994-d4ff-5223-8320-b9e2bdb622f7"))
+  (wire (pts (xy 165.1 154.94) (xy 165.1 156.21)) (stroke (width 0) (type default)) (uuid "a7fb713f-2a11-596f-b9c5-841cd154627d"))
+  (wire (pts (xy 165.1 163.83) (xy 165.1 165.1)) (stroke (width 0) (type default)) (uuid "a64ec209-0429-5ee9-89d7-e7b883b15115"))
+  (label "VBUS_5V" (at 165.1 146.05 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "79d636d0-a0aa-518c-94db-ca08a7af3314"))
+  (label "GND" (at 165.1 165.1 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7ce3a72a-8bf0-5a4d-9cb8-087415f3428b"))
+      (symbol (lib_id "Device:R") (at 189.23 151.13 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "8e492242-305d-5864-a0c1-55b0ef981285")
+    (property "Reference" "R22"
+      (at 186.69 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 191.77 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 187.452 151.13 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 189.23 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 189.23 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "bfcaa14a-84a2-513b-9020-eb7e52b1f791"))
+    (pin "2" (uuid "bb8575de-4cf4-5eb3-9841-6c5a795df7db"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R22")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 189.23 160.02 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "ed1b8bc5-3d42-5060-ad77-695f31096a2d")
+    (property "Reference" "D20"
+      (at 185.73 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 197.78 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 189.23 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 189.23 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 189.23 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "c8b8febc-7b81-5271-94d9-b5ea61704b69"))
+    (pin "2" (uuid "5d7f3dea-c050-5fcf-b778-b1f00350a1b9"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D20")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 189.23 146.05) (xy 189.23 147.32)) (stroke (width 0) (type default)) (uuid "3c261863-a738-5755-a440-2687f481b384"))
+  (wire (pts (xy 189.23 154.94) (xy 189.23 156.21)) (stroke (width 0) (type default)) (uuid "6b5f10f2-eb62-5d4a-99f8-020c09456389"))
+  (wire (pts (xy 189.23 163.83) (xy 189.23 165.1)) (stroke (width 0) (type default)) (uuid "ba7033f9-8914-5069-99d1-7dfc1d3e4f07"))
+  (label "VBUS_5V" (at 189.23 146.05 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5c4d6ff0-621e-5da1-985f-cfdd89ea1ecf"))
+  (label "GND" (at 189.23 165.1 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "010f2617-1d6f-5a73-9481-a0e8e28a3c7e"))
+      (symbol (lib_id "Device:R") (at 213.36 151.13 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "229e4606-61fe-56e1-9c12-7607e200c190")
+    (property "Reference" "R23"
+      (at 210.82 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 215.9 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 211.582 151.13 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 213.36 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 213.36 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "6d69ac59-e462-5692-ac2f-0a55031231ab"))
+    (pin "2" (uuid "08b8faf1-e710-5504-bc52-4b583f92e938"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R23")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 213.36 160.02 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "562abc11-1516-5ffa-9a16-284b26f7f800")
+    (property "Reference" "D21"
+      (at 209.86 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 221.91 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 213.36 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 213.36 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 213.36 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "ac265531-3abd-5f43-a217-701c6a1feabe"))
+    (pin "2" (uuid "0afcb53e-c0b6-574f-84a4-5d9096f1dd2a"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D21")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 213.36 146.05) (xy 213.36 147.32)) (stroke (width 0) (type default)) (uuid "a1dcd83d-4653-5f91-ad59-a537c6aa768d"))
+  (wire (pts (xy 213.36 154.94) (xy 213.36 156.21)) (stroke (width 0) (type default)) (uuid "78ff80f5-0ae6-5575-bc71-cd1ba4cf7d33"))
+  (wire (pts (xy 213.36 163.83) (xy 213.36 165.1)) (stroke (width 0) (type default)) (uuid "3ab49b1e-bd53-525a-baa7-00c424f191a3"))
+  (label "VBUS_5V" (at 213.36 146.05 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b7c4fa6b-7f4f-5fcc-a87f-9be8d79aaf0d"))
+  (label "GND" (at 213.36 165.1 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "08fb3b1d-161e-50fa-813b-0f9f290cc6a3"))
+      (symbol (lib_id "Device:R") (at 237.49 151.13 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "9578eaa0-5aaa-5ea4-8919-33a71b4eee07")
+    (property "Reference" "R24"
+      (at 234.95 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "510R"
+      (at 240.03 151.13 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 235.712 151.13 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 237.49 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Resistor"
+      (at 237.49 151.13 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "b4383474-583b-58a1-9895-ef26facd4bf3"))
+    (pin "2" (uuid "e685e981-3ab2-50b3-b971-817b8b4e5031"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "R24")
+          (unit 1)
+        )
+      )
+    )
+  )
+      (symbol (lib_id "Device:LED") (at 237.49 160.02 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "788fee5e-4a50-5b23-8f3e-05606d4c3182")
+    (property "Reference" "D22"
+      (at 233.99 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Value" "610-615 nm"
+      (at 246.04 160.02 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Footprint" "Kasumi:LED_0603_Reverse_FR4_Edge"
+      (at 237.49 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Datasheet" ""
+      (at 237.49 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (property "Description" "Light emitting diode"
+      (at 237.49 160.02 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+            (font
+              (size 1.27 1.27)
+            )
+          )
+    )
+    (pin "1" (uuid "eaf29a9c-95cd-5991-a17d-014fe1a02fa2"))
+    (pin "2" (uuid "eaeb7502-1abb-5489-be61-64bd68405261"))
+    (instances
+      (project "Kasumi_LightPCB"
+        (path "/25f8f5b1-9c34-42b7-a4e2-ed4a71289899"
+          (reference "D22")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire (pts (xy 237.49 146.05) (xy 237.49 147.32)) (stroke (width 0) (type default)) (uuid "8af47fec-26a6-5838-8a5c-ad905faf67e9"))
+  (wire (pts (xy 237.49 154.94) (xy 237.49 156.21)) (stroke (width 0) (type default)) (uuid "612802ff-be67-5dbc-b89f-5ad8e485f330"))
+  (wire (pts (xy 237.49 163.83) (xy 237.49 165.1)) (stroke (width 0) (type default)) (uuid "a69a5caa-c6d1-5185-879f-e74e77fa626d"))
+  (label "VBUS_5V" (at 237.49 146.05 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6bf15bca-7c83-5b1e-aad2-a6840c049a9d"))
+  (label "GND" (at 237.49 165.1 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7673c0de-9ebd-5ade-b2df-05a897738bab"))
 )

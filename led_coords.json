@@ -14,6 +14,16 @@
     ],
     "diameter_mm": 3.2
   },
+  "edge_lighting": {
+    "center_inset_mm": 3.5,
+    "optical_width_mm": 3.0,
+    "track_setback_mm": 1.5,
+    "usb_gap_x_mm": [
+      27,
+      43
+    ],
+    "uv_no_ink_inset_mm": 5.0
+  },
   "artwork": {
     "source": "https://bang-dream-gbp-en.bushiroad.com/wordpress/wp-content/themes/bang-dream_gbp/character-2025/assets/images/common/poppinparty/s3/img_toyama-kasumi_1.png",
     "character_reference_number": 5,
@@ -31,6 +41,7 @@
     {
       "ref": "D1",
       "target": "eye_left_in_front_view",
+      "group": "character",
       "mm": [
         28.006,
         14.842
@@ -44,6 +55,7 @@
     {
       "ref": "D2",
       "target": "eye_right_in_front_view",
+      "group": "character",
       "mm": [
         32.018,
         15.233
@@ -57,6 +69,7 @@
     {
       "ref": "D3",
       "target": "upper_left_star",
+      "group": "character",
       "mm": [
         8.5,
         24.0
@@ -67,6 +80,7 @@
     {
       "ref": "D4",
       "target": "upper_right_star",
+      "group": "character",
       "mm": [
         60,
         17
@@ -77,6 +91,7 @@
     {
       "ref": "D5",
       "target": "lower_left_star",
+      "group": "character",
       "mm": [
         13,
         67
@@ -87,12 +102,173 @@
     {
       "ref": "D6",
       "target": "lower_right_star",
+      "group": "character",
       "mm": [
         61,
         70
       ],
       "source_pixel": null,
       "print_star_diameter_mm": 2.8
+    },
+    {
+      "ref": "D7",
+      "target": "edge_top",
+      "group": "edge",
+      "mm": [
+        8.5,
+        3.5
+      ],
+      "resistor": "R9"
+    },
+    {
+      "ref": "D8",
+      "target": "edge_top",
+      "group": "edge",
+      "mm": [
+        25.5,
+        3.5
+      ],
+      "resistor": "R10"
+    },
+    {
+      "ref": "D9",
+      "target": "edge_top",
+      "group": "edge",
+      "mm": [
+        44.5,
+        3.5
+      ],
+      "resistor": "R11"
+    },
+    {
+      "ref": "D10",
+      "target": "edge_top",
+      "group": "edge",
+      "mm": [
+        61.5,
+        3.5
+      ],
+      "resistor": "R12"
+    },
+    {
+      "ref": "D11",
+      "target": "edge_right",
+      "group": "edge",
+      "mm": [
+        66.5,
+        21.5
+      ],
+      "resistor": "R13"
+    },
+    {
+      "ref": "D12",
+      "target": "edge_right",
+      "group": "edge",
+      "mm": [
+        66.5,
+        37
+      ],
+      "resistor": "R14"
+    },
+    {
+      "ref": "D13",
+      "target": "edge_right",
+      "group": "edge",
+      "mm": [
+        66.5,
+        58
+      ],
+      "resistor": "R15"
+    },
+    {
+      "ref": "D14",
+      "target": "edge_right",
+      "group": "edge",
+      "mm": [
+        66.5,
+        78
+      ],
+      "resistor": "R16"
+    },
+    {
+      "ref": "D15",
+      "target": "edge_bottom",
+      "group": "edge",
+      "mm": [
+        61.5,
+        91.5
+      ],
+      "resistor": "R17"
+    },
+    {
+      "ref": "D16",
+      "target": "edge_bottom",
+      "group": "edge",
+      "mm": [
+        44.5,
+        91.5
+      ],
+      "resistor": "R18"
+    },
+    {
+      "ref": "D17",
+      "target": "edge_bottom",
+      "group": "edge",
+      "mm": [
+        25.5,
+        91.5
+      ],
+      "resistor": "R19"
+    },
+    {
+      "ref": "D18",
+      "target": "edge_bottom",
+      "group": "edge",
+      "mm": [
+        8.5,
+        91.5
+      ],
+      "resistor": "R20"
+    },
+    {
+      "ref": "D19",
+      "target": "edge_left",
+      "group": "edge",
+      "mm": [
+        3.5,
+        78
+      ],
+      "resistor": "R21"
+    },
+    {
+      "ref": "D20",
+      "target": "edge_left",
+      "group": "edge",
+      "mm": [
+        3.5,
+        58
+      ],
+      "resistor": "R22"
+    },
+    {
+      "ref": "D21",
+      "target": "edge_left",
+      "group": "edge",
+      "mm": [
+        3.5,
+        37
+      ],
+      "resistor": "R23"
+    },
+    {
+      "ref": "D22",
+      "target": "edge_left",
+      "group": "edge",
+      "mm": [
+        3.5,
+        17
+      ],
+      "resistor": "R24"
     }
   ]
 }

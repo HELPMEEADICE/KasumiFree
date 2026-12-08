@@ -1,20 +1,25 @@
-"""Complete the MCP-placed board using KiCad's bundled pcbnew Python module."""
+"""Place and route the Rev B optical footprints with KiCad's pcbnew module."""
 
-import json
+from collections import defaultdict
 from math import cos, pi, sin
 from pathlib import Path
 
 import pcbnew as pcb
 
+from map_art import BOARD, CORNER, RING_CENTER, RING_WIDTH, TRACK_SETBACK, USB_GAP, points
+from wire_schematic import EDGE_FOOTPRINT, uid
+
 ROOT = Path(__file__).resolve().parents[1]
-BOARD = ROOT / "Kasumi_LightPCB.kicad_pcb"
+PCB_FILE = ROOT / "Kasumi_LightPCB.kicad_pcb"
+COPPER_LAYERS = (pcb.F_Cu, pcb.B_Cu)
+RIM_OUTER = RING_CENTER - RING_WIDTH / 2
+RIM_INNER = RING_CENTER + RING_WIDTH / 2
+POWER_WIDTH = 0.60
 WINDOW_RADIUS = 1.4
-TRACK_SETBACK = 1.5
-KEEPOUT_RADIUS = WINDOW_RADIUS + TRACK_SETBACK
 
 
 def vector(point):
-    return pcb.VECTOR2I(*(pcb.FromMM(x) for x in point))
+    return pcb.VECTOR2I(*(pcb.FromMM(n) for n in point))
 
 
 def xy(item):
@@ -22,13 +27,17 @@ def xy(item):
     return pcb.ToMM(point.x), pcb.ToMM(point.y)
 
 
-def route(board, net, points, width=0.28, layer=pcb.B_Cu):
-    for a, b in zip(points, points[1:]):
-        if a == b:
+def shift(point, direction, distance):
+    return tuple(round(v+d*distance, 5) for v, d in zip(point, direction))
+
+
+def route(board, net, path, width=0.28, layer=pcb.B_Cu):
+    for start, end in zip(path, path[1:]):
+        if start == end:
             continue
         track = pcb.PCB_TRACK(board)
-        track.SetStart(vector(a))
-        track.SetEnd(vector(b))
+        track.SetStart(vector(start))
+        track.SetEnd(vector(end))
         track.SetWidth(pcb.FromMM(width))
         track.SetLayer(layer)
         track.SetNet(net)
@@ -38,7 +47,7 @@ def route(board, net, points, width=0.28, layer=pcb.B_Cu):
 def via(board, net, point):
     item = pcb.PCB_VIA(board)
     item.SetViaType(pcb.VIATYPE_THROUGH)
-    item.SetLayerPair(pcb.F_Cu, pcb.B_Cu)
+    item.SetLayerPair(*COPPER_LAYERS)
     item.SetPosition(vector(point))
     item.SetWidth(pcb.FromMM(0.6))
     item.SetDrill(pcb.FromMM(0.3))
@@ -46,138 +55,215 @@ def via(board, net, point):
     board.Add(item)
 
 
-def keepout(board, ref, x, y):
+def outline(zone, points):
+    contour = zone.Outline()
+    contour.RemoveAllContours()
+    contour.NewOutline()
+    for point in points:
+        v = vector(point)
+        contour.Append(v.x, v.y)
+
+
+def keepout(board, name, polygon, copper_pours):
     rule = pcb.ZONE(board)
     rule.SetIsRuleArea(True)
-    rule.SetZoneName(f"{ref} Optical setback")
+    rule.SetZoneName(name)
     layers = pcb.LSET()
-    layers.AddLayer(pcb.F_Cu)
-    layers.AddLayer(pcb.B_Cu)
+    for layer in COPPER_LAYERS:
+        layers.AddLayer(layer)
     rule.SetLayerSet(layers)
     rule.SetDoNotAllowTracks(True)
     rule.SetDoNotAllowVias(True)
-    rule.SetDoNotAllowZoneFills(True)
+    rule.SetDoNotAllowZoneFills(copper_pours)
     rule.SetDoNotAllowPads(False)
     rule.SetDoNotAllowFootprints(False)
-    outline = rule.Outline()
-    outline.NewOutline()
-    for i in range(96):
-        angle = i * 2*pi / 96
-        point = vector((x + KEEPOUT_RADIUS*cos(angle), y + KEEPOUT_RADIUS*sin(angle)))
-        outline.Append(point.x, point.y)
+    outline(rule, polygon)
     board.Add(rule)
 
 
-def text(board, message, at, size, layer=pcb.B_SilkS):
-    item = pcb.PCB_TEXT(board)
-    item.SetText(message)
-    item.SetLayer(layer)
-    item.SetPosition(vector(at))
-    item.SetTextSize(vector((size, size)))
-    item.SetTextThickness(pcb.FromMM(max(0.12, size/7)))
-    item.SetMirrored(layer == pcb.B_SilkS)
-    board.Add(item)
+def rim_profile(inset):
+    """Follow an offset board outline, starting just left of the USB-C gap."""
+    w, h = BOARD
+    left, right = USB_GAP
+    r = CORNER - inset
+    if r <= 0:
+        return [(left, h-inset), (inset, h-inset), (inset, inset),
+                (w-inset, inset), (w-inset, h-inset), (right, h-inset)]
+    path = [(left, h-inset)]
+    corners = [(CORNER, h-CORNER, 90), (CORNER, CORNER, 180),
+               (w-CORNER, CORNER, 270), (w-CORNER, h-CORNER, 360)]
+    for x, y, angle in corners:
+        for step in range(17):
+            a = (angle+step*90/16) * pi/180
+            path.append((x+r*cos(a), y+r*sin(a)))
+    return [*path, (right, h-inset)]
 
 
-def finish_stackup():
-    source = BOARD.read_text(encoding="utf-8")
-    if "\t\t(stackup\n" in source:
-        return
-    stackup = """		(stackup
-			(layer "F.SilkS" (type "Top Silk Screen"))
-			(layer "F.Paste" (type "Top Solder Paste"))
-			(layer "F.Mask" (type "Top Solder Mask") (color "White") (thickness 0.01))
-			(layer "F.Cu" (type "copper") (thickness 0.035))
-			(layer "dielectric 1" (type "core") (thickness 0.71) (material "FR4")
-				(epsilon_r 4.5) (loss_tangent 0.02))
-			(layer "B.Cu" (type "copper") (thickness 0.035))
-			(layer "B.Mask" (type "Bottom Solder Mask") (color "White") (thickness 0.01))
-			(layer "B.Paste" (type "Bottom Solder Paste"))
-			(layer "B.SilkS" (type "Bottom Silk Screen"))
-			(copper_finish "ENIG")
-			(dielectric_constraints no)
-		)
-"""
-    BOARD.write_text(source.replace("\t(setup\n", "\t(setup\n" + stackup, 1), encoding="utf-8")
+def place(board, footprints, ref, library, path, name, value, description):
+    fp = footprints.get(ref)
+    if fp is None:
+        fp = pcb.FootprintLoad(str(path), name)
+        if fp is None:
+            raise RuntimeError(f"Missing footprint {library}:{name} in {path}")
+        board.Add(fp)
+        fp.SetFPIDAsString(f"{library}:{name}")
+        fp.SetPath(pcb.KIID_PATH(f"/{uid(ref)}"))
+        fp.SetReference(ref)
+        fp.Flip(vector((0, 0)), False)
+        footprints[ref] = fp
+    fp.SetValue(value)
+    fp.SetField("Description", description)
+    fp.Value().SetVisible(False)
+    return fp
+
+
+def positions(fp, at, orientation):
+    fp.SetOrientationDegrees(orientation)
+    fp.SetPosition(vector(at))
+    # Some footprints have a second, masked copper land for each solder pad.
+    return {pad.GetNumber(): pad for pad in fp.Pads() if pad.IsOnLayer(pcb.B_Mask)}
 
 
 def main():
-    board = pcb.LoadBoard(str(BOARD))
-    if list(board.GetTracks()):
-        raise SystemExit("Board already has routing. Use the unrouted MCP board.")
-    design = board.GetDesignSettings()
-    design.SetBoardThickness(pcb.FromMM(0.8))
-    # 0.15 mm mask web at each LED, including the independent mask-only aperture.
-    design.m_SolderMaskMinWidth = pcb.FromMM(0.13)
-    board.GetTitleBlock().SetRevision("A")
+    board = pcb.LoadBoard(str(PCB_FILE))
     footprints = {fp.GetReference(): fp for fp in board.GetFootprints()}
-    pads = {
-        ref: {pad.GetNumber(): pad for pad in fp.Pads()}
-        for ref, fp in footprints.items()
-    }
-    for fp in footprints.values():
-        fp.Value().SetVisible(False)
-    footprints["H1"].Reference().SetVisible(False)
-    footprints["J1"].SetPosition(vector((35, 92.1)))
+    supply = board.FindNet("/VBUS_5V")
+    ground = board.FindNet("/GND")
+    resistors = Path(pcb.__file__).resolve().parents[2] / "footprints/Resistor_SMD.pretty"
+    if not resistors.is_dir():
+        # Windows installs pcbnew under lib/pythonX/site-packages.
+        resistors = next(parent / "share/kicad/footprints/Resistor_SMD.pretty"
+                         for parent in Path(pcb.__file__).resolve().parents
+                         if (parent / "share/kicad/footprints/Resistor_SMD.pretty").is_dir())
 
-    data = json.loads((ROOT / "led_coords.json").read_text(encoding="utf-8"))
-    for led in data["leds"]:
-        ref = led["ref"]
+    for track in list(board.GetTracks()):
+        board.Delete(track)
+    for zone in list(board.Zones()):
+        if zone.GetIsRuleArea():
+            if zone.GetZoneName().startswith("Perimeter"):
+                board.Delete(zone)
+        else:
+            # Keep both planes on the inner side, with a tongue under the USB-C shell.
+            w, h = BOARD
+            a, b = USB_GAP
+            inset = RIM_INNER + .02
+            outline(zone, [(inset, inset), (w-inset, inset), (w-inset, h-inset),
+                           (b-.02, h-inset), (b-.02, h), (a+.02, h),
+                           (a+.02, h-inset), (inset, h-inset)])
+
+    keepout(board, "Perimeter optical band (3.0 mm)",
+            rim_profile(RIM_OUTER) + rim_profile(RIM_INNER)[::-1], copper_pours=True)
+    keepout(board, "Perimeter track setback (1.5 mm)",
+            rim_profile(RIM_INNER) + rim_profile(RIM_INNER+TRACK_SETBACK)[::-1],
+            copper_pours=False)
+
+    # The front VBUS rail has four sides and branches to short top-layer fanouts.
+    rail_left, rail_right, rail_top, rail_bottom = 16.35, 56.5, 10.7, 81.0
+    taps = defaultdict(list)
+
+    def feed(at, side):
+        x, y = at
+        if side in ("top", "bottom"):
+            tap = (min(rail_right, max(rail_left, x)), rail_top if side == "top" else rail_bottom)
+        else:
+            tap = (rail_left if side == "left" else rail_right, y)
+        route(board, supply, [at, tap], POWER_WIDTH, pcb.F_Cu)
+        taps[side].append(tap)
+
+    for n, led in enumerate(points()[:6], 1):
         x, y = led["mm"]
-        assert xy(footprints[ref]) == (x, y)
-        keepout(board, ref, x, y)
+        assert xy(footprints[led["ref"]]) == (x, y)
+        resistor = footprints[f"R{n}"]
+        # Keep the upper-right star's resistor clear of the nearest rim branch.
+        resistor_at = (56.25, 25.90) if n == 4 else (x, y+5.15)
+        bend = [(56.25, y+6.83)] if n == 4 else []
+        r = positions(resistor, resistor_at, 90)
+        route(board, r["2"].GetNet(), [(x, y+3.08), *bend, xy(r["2"])])
+        route(board, ground, [(x, y-3.08), (x, y-3.65)])
+        feed_at = (resistor_at[0], resistor_at[1]+1.8)
+        route(board, supply, [xy(r["1"]), feed_at])
+        via(board, supply, feed_at)
+        feed(feed_at, "left" if n in (1, 3, 5) else "right")
 
-    stage = {1: [(28.006, 75), (25, 78.006)],
-             2: [(32.018, 53), (44.5, 65.482)],
-             4: [(60, 26), (53, 33)]}
-    for n in range(1, 7):
-        led = footprints[f"D{n}"]
-        x, y = xy(led)
-        end = pads[f"R{n}"]["2"]
-        route(board, end.GetNet(), [(x, round(y+3.08, 3)), *stage.get(n, []), xy(end)])
-        # Bring the ground onto the rear plane immediately outside the blackout.
-        # The own-footprint copper tails span the setback under intact mask.
-        gnd = pads[f"D{n}"]["1"].GetNet()
-        route(board, gnd, [(x, round(y-3.08, 3)), (x, round(y-3.55, 3))])
+    sides = {
+        "top": ((0, 1), 0, 90),
+        "right": ((-1, 0), -90, 0),
+        "bottom": ((0, -1), 180, -90),
+        "left": ((1, 0), 90, 180),
+    }
+    for led in points()[6:]:
+        d_ref, r_ref = led["ref"], led["resistor"]
+        side = led["target"].removeprefix("edge_")
+        direction, d_angle, r_angle = sides[side]
+        d = place(board, footprints, d_ref, "Kasumi", ROOT / "Kasumi.pretty",
+                  EDGE_FOOTPRINT, "610-615 nm", "Light emitting diode")
+        end = positions(d, led["mm"], d_angle)
+        name = f"Net-({d_ref}-A)"
+        anode = board.FindNet(name)
+        if anode is None:
+            anode = pcb.NETINFO_ITEM(board, name)
+            board.Add(anode)
+        for pad in d.Pads():
+            pad.SetNet(ground if pad.GetNumber() == "1" else anode)
+        a = xy(end["2"])
+        assert xy(end["1"]) != a
+        r = place(board, footprints, r_ref, "Resistor_SMD", resistors, "R_0603_1608Metric",
+                  "510R", "Resistor")
+        pads = positions(r, shift(a, direction, 5.7), r_angle)
+        pads["1"].SetNet(supply)
+        pads["2"].SetNet(anode)
+        route(board, anode, [shift(a, direction, 3.38), xy(pads["2"])])
+        feed_at = shift(a, direction, 7.45)
+        route(board, supply, [xy(pads["1"]), feed_at])
+        via(board, supply, feed_at)
+        feed(feed_at, side)
+        # Put the references on the outer side of the package and away from the terminations.
+        d.Reference().SetPosition(vector(shift(led["mm"], direction, -1.55)))
+        r.Reference().SetPosition(vector(shift(xy(r), (-direction[1], direction[0]), 1.55)))
 
-    vbus = pads["J1"]["A9"].GetNet()
-    for refs in ((3, 5, 1), (2, 4, 6)):
-        rail_x = sorted(xy(pads[f"R{n}"]["1"])[0] for n in refs)
-        left = refs[0] == 3
-        bus_end = 27 if left else 43
-        rail_x.append(bus_end)
-        rail_x.sort()
-        route(board, vbus, [(x, 91.75) for x in rail_x], width=0.45)
-        via(board, vbus, (bus_end, 91.75))
-        for n in refs:
-            start = xy(pads[f"R{n}"]["1"])
-            route(board, vbus, [start, (start[0], 91.75)], width=0.36)
+    connector = {pad.GetNumber(): pad for pad in footprints["J1"].Pads()
+                 if pad.GetNumber() != "SH"}
+    for pin in ("A9", "B9"):
+        x, y = xy(connector[pin])
+        feed_at = (x, 87.4)
+        route(board, supply, [(x, y), feed_at], POWER_WIDTH)
+        via(board, supply, feed_at)
+        feed(feed_at, "bottom")
+    for pin, sign in (("A12", -1), ("B12", 1)):
+        x, y = xy(connector[pin])
+        pin_via = (x+sign*.6, 86.75)
+        shield_x = 35+sign*5.125
+        route(board, ground, [(x, y), (x, 87.35), pin_via,
+                              (shield_x-sign*.25, 86.75), (shield_x, 87),
+                              (shield_x, 89.1225)], POWER_WIDTH)
+        via(board, ground, pin_via)
+        via(board, ground, (shield_x, 87))
+    for pin, ref, bend in (("B5", "R8", 32.7), ("A5", "R7", 37.3)):
+        r = next(pad for pad in footprints[ref].Pads() if pad.GetNumber() == "1")
+        x, y = xy(connector[pin])
+        route(board, r.GetNet(), [(x, y), (x, 86.25), (bend, 84.45), xy(r)], .23)
 
-    for pin, x in (("A9", 33.48), ("B9", 36.52)):
-        route(board, vbus, [xy(pads["J1"][pin]), (x, 87.4)], width=0.36)
-        via(board, vbus, (x, 87.4))
-    route(board, vbus, [(27, 91.75), (27, 89.75), (29.35, 87.4), (33.48, 87.4),
-                       (36.52, 87.4), (40.65, 87.4), (43, 89.75), (43, 91.75)],
-          width=0.45, layer=pcb.F_Cu)
-    gnd = pads["J1"]["A12"].GetNet()
-    for point in ((28.4, 89.7), (41.6, 89.7)):
-        via(board, gnd, point)
+    nw, ne = (rail_left, rail_top), (rail_right, rail_top)
+    sw, se = (rail_left, rail_bottom), (rail_right, rail_bottom)
+    for side, corners, axis in (("top", (nw, ne), 0), ("bottom", (sw, se), 0),
+                                ("left", (nw, sw), 1), ("right", (ne, se), 1)):
+        path = sorted(set((*corners, *taps[side])), key=lambda pt: pt[axis])
+        route(board, supply, path, POWER_WIDTH, pcb.F_Cu)
+    for point in ((18, 12.5), (53.5, 12.5), (18, 80), (53.5, 80),
+                  (10.5, 53), (59, 52), (35, 8.5), (35, 84)):
+        via(board, ground, point)
 
-    for pin, res, x, bend in (("B5", "R8", 34.5, 32.7), ("A5", "R7", 35.5, 37.3)):
-        start = pads["J1"][pin]
-        route(board, start.GetNet(),
-              [xy(start), (x, 86.25), (bend, 84.45), xy(pads[res]["1"])], width=0.23)
-
-    text(board, "KASUMI  /  STARLIGHT", (35, 49), 1.85)
-    text(board, "5 V USB-C   /   REV A", (35, 52.8), 1.04)
-    text(board, "WHITE MASK / 0.8 mm FR4 / KEEP LAMINATE IN OPTICAL WINDOWS",
-         (35, 46), 1.12, pcb.Cmts_User)
-    text(board, "FRONT COLOR UV ARTWORK: front_uv_70x95mm.png",
-         (35, 50), 1.12, pcb.Cmts_User)
+    title = board.GetTitleBlock()
+    title.SetRevision("B")
+    board.SetTitleBlock(title)
+    for item in board.GetDrawings():
+        if not isinstance(item, pcb.PCB_TEXT):
+            continue
+        message = item.GetText().replace("REV A", "REV B")
+        item.SetText(message.replace("front_uv_70x95mm.png", "front_uv_70x95mm_revB.png"))
     board.BuildConnectivity()
     pcb.ZONE_FILLER(board).Fill(board.Zones())
-    pcb.SaveBoard(str(BOARD), board)
-    finish_stackup()
+    pcb.SaveBoard(str(PCB_FILE), board)
 
 
 if __name__ == "__main__":
