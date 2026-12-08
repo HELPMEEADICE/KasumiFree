@@ -1,0 +1,107 @@
+{
+  "all_footprints_back": true,
+  "results": [
+    {
+      "ref": "D1",
+      "target_mm": [
+        28.006,
+        14.842
+      ],
+      "pcb_footprint_center_mm": [
+        28.006,
+        14.842
+      ],
+      "svg_mask_center_mm": [
+        28.006,
+        14.842
+      ],
+      "offset_mm": 0.0,
+      "track_edge_to_2p8mm_window_mm": 1.54
+    },
+    {
+      "ref": "D2",
+      "target_mm": [
+        32.018,
+        15.233
+      ],
+      "pcb_footprint_center_mm": [
+        32.018,
+        15.233
+      ],
+      "svg_mask_center_mm": [
+        32.018,
+        15.233
+      ],
+      "offset_mm": 0.0,
+      "track_edge_to_2p8mm_window_mm": 1.54
+    },
+    {
+      "ref": "D3",
+      "target_mm": [
+        8.5,
+        24.0
+      ],
+      "pcb_footprint_center_mm": [
+        8.5,
+        24.0
+      ],
+      "svg_mask_center_mm": [
+        8.5,
+        24.0
+      ],
+      "offset_mm": 0.0,
+      "track_edge_to_2p8mm_window_mm": 1.54
+    },
+    {
+      "ref": "D4",
+      "target_mm": [
+        60,
+        17
+      ],
+      "pcb_footprint_center_mm": [
+        60.0,
+        17.0
+      ],
+      "svg_mask_center_mm": [
+        60.0,
+        17.0
+      ],
+      "offset_mm": 0.0,
+      "track_edge_to_2p8mm_window_mm": 1.54
+    },
+    {
+      "ref": "D5",
+      "target_mm": [
+        13,
+        67
+      ],
+      "pcb_footprint_center_mm": [
+        13.0,
+        67.0
+      ],
+      "svg_mask_center_mm": [
+        13.0,
+        67.0
+      ],
+      "offset_mm": 0.0,
+      "track_edge_to_2p8mm_window_mm": 1.54
+    },
+    {
+      "ref": "D6",
+      "target_mm": [
+        61,
+        70
+      ],
+      "pcb_footprint_center_mm": [
+        61.0,
+        70.0
+      ],
+      "svg_mask_center_mm": [
+        61.0,
+        70.0
+      ],
+      "offset_mm": 0.0,
+      "track_edge_to_2p8mm_window_mm": 1.54
+    }
+  ]
+}

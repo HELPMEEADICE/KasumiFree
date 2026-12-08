@@ -1,0 +1,15 @@
+# KiCad local editor state, locks, and backups
+*.kicad_prl
+*.lck
+*-backups/
+.mcp-backups/
+*.kicad_sch-bak
+*.kicad_pcb-bak
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporary export files. The Rev A Gerber archive is tracked.
+/fabrication/
+/*_drc_violations.json

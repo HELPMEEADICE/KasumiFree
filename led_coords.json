@@ -1,0 +1,98 @@
+{
+  "unit": "mm",
+  "view": "front",
+  "origin": "Edge.Cuts upper-left, +X right +Y down",
+  "board_mm": [
+    70,
+    95
+  ],
+  "corner_radius_mm": 4,
+  "lanyard_npth": {
+    "mm": [
+      35,
+      4
+    ],
+    "diameter_mm": 3.2
+  },
+  "artwork": {
+    "source": "https://bang-dream-gbp-en.bushiroad.com/wordpress/wp-content/themes/bang-dream_gbp/character-2025/assets/images/common/poppinparty/s3/img_toyama-kasumi_1.png",
+    "character_reference_number": 5,
+    "source_size_px": [
+      1100,
+      1400
+    ],
+    "mm_per_source_pixel": 0.071,
+    "source_pixel_origin_mm": [
+      -6.038,
+      -4.008
+    ]
+  },
+  "leds": [
+    {
+      "ref": "D1",
+      "target": "eye_left_in_front_view",
+      "mm": [
+        28.006,
+        14.842
+      ],
+      "source_pixel": [
+        479.5,
+        265.5
+      ],
+      "print_star_diameter_mm": 0.95
+    },
+    {
+      "ref": "D2",
+      "target": "eye_right_in_front_view",
+      "mm": [
+        32.018,
+        15.233
+      ],
+      "source_pixel": [
+        536.0,
+        271.0
+      ],
+      "print_star_diameter_mm": 0.95
+    },
+    {
+      "ref": "D3",
+      "target": "upper_left_star",
+      "mm": [
+        8.5,
+        24.0
+      ],
+      "source_pixel": null,
+      "print_star_diameter_mm": 2.8
+    },
+    {
+      "ref": "D4",
+      "target": "upper_right_star",
+      "mm": [
+        60,
+        17
+      ],
+      "source_pixel": null,
+      "print_star_diameter_mm": 2.8
+    },
+    {
+      "ref": "D5",
+      "target": "lower_left_star",
+      "mm": [
+        13,
+        67
+      ],
+      "source_pixel": null,
+      "print_star_diameter_mm": 2.8
+    },
+    {
+      "ref": "D6",
+      "target": "lower_right_star",
+      "mm": [
+        61,
+        70
+      ],
+      "source_pixel": null,
+      "print_star_diameter_mm": 2.8
+    }
+  ]
+}
