@@ -49,7 +49,7 @@ def branch_symbol(template, old_ref, ref, x, y, angle):
 
 def main():
     source = SCHEMATIC.read_text(encoding="utf-8")
-    if '(rev "B")' in source:
+    if '(rev "A")' not in source:
         return
     resistor, diode = [
         next(block for block in re.findall(r'^    \(symbol \(lib_id .*?^  \)', source, re.M | re.S)

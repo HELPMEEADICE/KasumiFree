@@ -1,0 +1,457 @@
+{
+  "revision": "C",
+  "contour_sampling_pitch_mm": 16.875446,
+  "min_track_via_to_contour_band_mm": 1.5387,
+  "min_track_via_to_fixed_optics_mm": 1.525,
+  "minimum_power_trunk_mm": 0.6,
+  "vias": 57,
+  "max_mask_offset_mm": 3.1e-05,
+  "results": [
+    {
+      "ref": "D1",
+      "target_mm": [
+        28.006,
+        14.842
+      ],
+      "footprint_mm": [
+        28.006,
+        14.842
+      ],
+      "back_mask_center_mm": [
+        28.006,
+        14.842
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 0.0,
+      "front_ink_free_radius_mm": 0.804
+    },
+    {
+      "ref": "D2",
+      "target_mm": [
+        32.018,
+        15.233
+      ],
+      "footprint_mm": [
+        32.018,
+        15.233
+      ],
+      "back_mask_center_mm": [
+        32.018,
+        15.233
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 0.0,
+      "front_ink_free_radius_mm": 0.8112
+    },
+    {
+      "ref": "D3",
+      "target_mm": [
+        8.5,
+        24.0
+      ],
+      "footprint_mm": [
+        8.5,
+        24.0
+      ],
+      "back_mask_center_mm": [
+        8.5,
+        24.0
+      ],
+      "back_mask_size_mm": [
+        1.0899,
+        0.7301
+      ],
+      "mask_offset_mm": 0.0,
+      "front_ink_free_radius_mm": 0.8152
+    },
+    {
+      "ref": "D4",
+      "target_mm": [
+        60,
+        17
+      ],
+      "footprint_mm": [
+        60.0,
+        17.0
+      ],
+      "back_mask_center_mm": [
+        60.0,
+        17.0
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 0.0,
+      "front_ink_free_radius_mm": 0.8152
+    },
+    {
+      "ref": "D5",
+      "target_mm": [
+        13,
+        67
+      ],
+      "footprint_mm": [
+        13.0,
+        67.0
+      ],
+      "back_mask_center_mm": [
+        13.0,
+        67.0
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 0.0,
+      "front_ink_free_radius_mm": 0.8152
+    },
+    {
+      "ref": "D6",
+      "target_mm": [
+        61,
+        70
+      ],
+      "footprint_mm": [
+        61.0,
+        70.0
+      ],
+      "back_mask_center_mm": [
+        61.0,
+        70.0
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 0.0,
+      "front_ink_free_radius_mm": 0.8152
+    },
+    {
+      "ref": "D7",
+      "target_mm": [
+        15.422321,
+        17.747744
+      ],
+      "footprint_mm": [
+        15.422321,
+        17.747744
+      ],
+      "back_mask_center_mm": [
+        15.42232,
+        17.74774
+      ],
+      "back_mask_size_mm": [
+        1.0901,
+        0.73
+      ],
+      "mask_offset_mm": 8e-06
+    },
+    {
+      "ref": "D8",
+      "target_mm": [
+        12.359957,
+        28.377249
+      ],
+      "footprint_mm": [
+        12.359957,
+        28.377249
+      ],
+      "back_mask_center_mm": [
+        12.35996,
+        28.37723
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.7299
+      ],
+      "mask_offset_mm": 2.3e-05
+    },
+    {
+      "ref": "D9",
+      "target_mm": [
+        10.816674,
+        41.076009
+      ],
+      "footprint_mm": [
+        10.816674,
+        41.076009
+      ],
+      "back_mask_center_mm": [
+        10.81668,
+        41.07601
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 7e-06
+    },
+    {
+      "ref": "D10",
+      "target_mm": [
+        14.912901,
+        56.12523
+      ],
+      "footprint_mm": [
+        14.912901,
+        56.12523
+      ],
+      "back_mask_center_mm": [
+        14.91289,
+        56.12523
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 1.3e-05
+    },
+    {
+      "ref": "D11",
+      "target_mm": [
+        25.052708,
+        67.120741
+      ],
+      "footprint_mm": [
+        25.052708,
+        67.120741
+      ],
+      "back_mask_center_mm": [
+        25.05272,
+        67.12074
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 1e-05
+    },
+    {
+      "ref": "D12",
+      "target_mm": [
+        27.323756,
+        83.009255
+      ],
+      "footprint_mm": [
+        27.323756,
+        83.009255
+      ],
+      "back_mask_center_mm": [
+        27.32375,
+        83.00925
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 8e-06
+    },
+    {
+      "ref": "D13",
+      "target_mm": [
+        39.049378,
+        77.741611
+      ],
+      "footprint_mm": [
+        39.049378,
+        77.741611
+      ],
+      "back_mask_center_mm": [
+        39.04937,
+        77.74162
+      ],
+      "back_mask_size_mm": [
+        1.0901,
+        0.73
+      ],
+      "mask_offset_mm": 1.1e-05
+    },
+    {
+      "ref": "D14",
+      "target_mm": [
+        34.431352,
+        61.881745
+      ],
+      "footprint_mm": [
+        34.431352,
+        61.881745
+      ],
+      "back_mask_center_mm": [
+        34.43134,
+        61.88175
+      ],
+      "back_mask_size_mm": [
+        1.0901,
+        0.73
+      ],
+      "mask_offset_mm": 1e-05
+    },
+    {
+      "ref": "D15",
+      "target_mm": [
+        45.370904,
+        56.912362
+      ],
+      "footprint_mm": [
+        45.370904,
+        56.912362
+      ],
+      "back_mask_center_mm": [
+        45.3709,
+        56.91237
+      ],
+      "back_mask_size_mm": [
+        1.0899,
+        0.7301
+      ],
+      "mask_offset_mm": 1.1e-05
+    },
+    {
+      "ref": "D16",
+      "target_mm": [
+        44.820585,
+        42.278098
+      ],
+      "footprint_mm": [
+        44.820585,
+        42.278098
+      ],
+      "back_mask_center_mm": [
+        44.82059,
+        42.27808
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 2.2e-05
+    },
+    {
+      "ref": "D17",
+      "target_mm": [
+        54.800949,
+        34.965821
+      ],
+      "footprint_mm": [
+        54.800949,
+        34.965821
+      ],
+      "back_mask_center_mm": [
+        54.80094,
+        34.9658
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 2e-05
+    },
+    {
+      "ref": "D18",
+      "target_mm": [
+        53.015352,
+        25.194248
+      ],
+      "footprint_mm": [
+        53.015352,
+        25.194248
+      ],
+      "back_mask_center_mm": [
+        53.01535,
+        25.19425
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 3e-06
+    },
+    {
+      "ref": "D19",
+      "target_mm": [
+        43.949955,
+        19.046131
+      ],
+      "footprint_mm": [
+        43.949955,
+        19.046131
+      ],
+      "back_mask_center_mm": [
+        43.94995,
+        19.04614
+      ],
+      "back_mask_size_mm": [
+        1.0901,
+        0.73
+      ],
+      "mask_offset_mm": 1.5e-05
+    },
+    {
+      "ref": "D20",
+      "target_mm": [
+        34.925094,
+        8.433252
+      ],
+      "footprint_mm": [
+        34.925094,
+        8.433252
+      ],
+      "back_mask_center_mm": [
+        34.9251,
+        8.43325
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 6e-06
+    },
+    {
+      "ref": "D21",
+      "target_mm": [
+        21.617363,
+        7.392578
+      ],
+      "footprint_mm": [
+        21.617363,
+        7.392578
+      ],
+      "back_mask_center_mm": [
+        21.61736,
+        7.39257
+      ],
+      "back_mask_size_mm": [
+        1.09,
+        0.73
+      ],
+      "mask_offset_mm": 9e-06
+    },
+    {
+      "ref": "D22",
+      "target_mm": [
+        7.295571,
+        7.749807
+      ],
+      "footprint_mm": [
+        7.295571,
+        7.749807
+      ],
+      "back_mask_center_mm": [
+        7.29557,
+        7.74984
+      ],
+      "back_mask_size_mm": [
+        1.0901,
+        0.73
+      ],
+      "mask_offset_mm": 3.1e-05
+    }
+  ]
+}

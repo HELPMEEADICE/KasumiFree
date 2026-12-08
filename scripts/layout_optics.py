@@ -126,6 +126,8 @@ def positions(fp, at, orientation):
 
 def main():
     board = pcb.LoadBoard(str(PCB_FILE))
+    if board.GetTitleBlock().GetRevision() == "C":
+        raise SystemExit("Generate the Rev C layout with scripts/rev_c_layout.py.")
     footprints = {fp.GetReference(): fp for fp in board.GetFootprints()}
     supply = board.FindNet("/VBUS_5V")
     ground = board.FindNet("/GND")
